@@ -129,7 +129,7 @@ import { IconComponent } from '../shared/icon.component';
         </div>
       </div>
 
-      <div *ngIf="!loading() && visibleItems().length" class="menu-grid">
+      <div *ngIf="!loading() && visibleItems().length" class="menu-grid menu-results-grid">
         <article
           class="food-card"
           *ngFor="let item of visibleItems()"

@@ -437,4 +437,30 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   showAddedFeedback(item: MenuItem): void {
     this.addedToast.set(item.itemName);
   }
+
+  private animateStagger(selector: string): void {
+    const root = this.pageRootRef?.nativeElement;
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(selector));
+    if (!cards.length) return;
+
+    this.ctx?.add(() => {
+      gsap.fromTo(cards,
+        { autoAlpha: 0, y: 12 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.38,
+          ease: 'power3.out',
+          stagger: 0.055,
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: cards[0],
+            start: 'top 90%',
+            once: true
+          }
+        }
+      );
+    });
+  }
 }

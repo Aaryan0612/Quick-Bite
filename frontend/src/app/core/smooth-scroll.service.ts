@@ -10,15 +10,8 @@ export class SmoothScrollService implements OnDestroy {
   private lenis: Lenis | null = null;
   private rafCallback: ((time: number) => void) | null = null;
 
-  syncForRoute(url: string): void {
-    const path = url.split('?')[0].split('#')[0] || '/';
-    const isEditorialPublic = path === '/' || path === '/menu' || path === '/story';
-
-    if (isEditorialPublic) {
-      this.init();
-    } else {
-      this.destroy();
-    }
+  syncForRoute(_url: string): void {
+    this.init();
   }
 
   init(): void {
@@ -28,8 +21,10 @@ export class SmoothScrollService implements OnDestroy {
     }
 
     this.lenis = new Lenis({
-      lerp: 0.14,
-      wheelMultiplier: 1,
+      // A firmer lerp keeps reverse-wheel input responsive while retaining a
+      // short, natural settle instead of the heavy catch-up feeling.
+      lerp: 0.22,
+      wheelMultiplier: 1.05,
       touchMultiplier: 1.25,
       smoothWheel: true,
       autoRaf: false,

@@ -972,26 +972,37 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr));
   gap: 1.25rem;
+  align-items: stretch;
 }
 
 .food-card {
   display: flex;
+  min-width: 0;
+  height: 100%;
   flex-direction: column;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--paper);
   overflow: hidden;
-  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), opacity 180ms var(--ease-out);
 }
 
 .food-card-in-bag {
   border-color: var(--ink);
 }
 
+@starting-style {
+  .menu-results-grid .food-card {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .food-card:hover {
     border-color: var(--ink);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(32, 25, 20, 0.09);
   }
   .food-card:hover .food-photo-frame img {
     transform: scale(1.03);
@@ -1008,6 +1019,11 @@ main {
   background: var(--cream-deep);
   cursor: pointer;
   text-align: start;
+  overflow: hidden;
+}
+
+.food-card-media-btn:active .food-photo-frame img {
+  transform: scale(0.985);
 }
 
 .dish-title-btn {
@@ -1056,11 +1072,25 @@ main {
 
 .food-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.95rem;
   padding: 1rem 1.05rem 1.05rem;
+}
+
+.food-copy {
+  min-width: 0;
+}
+
+.food-title-row h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.18;
+  min-height: 2.36em;
 }
 
 .food-title-row {
@@ -1087,6 +1117,11 @@ main {
 .food-copy p {
   font-size: 0.89rem;
   color: var(--muted);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 2.8em;
 }
 
 .food-buy {
@@ -1094,6 +1129,7 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
+  margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px solid var(--cream-deep);
 }
@@ -1317,6 +1353,7 @@ main {
 /* Quick-View Modal */
 .qb-quickview-dialog {
   max-width: min(760px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
 }
 
 .quickview-panel {
@@ -1325,6 +1362,9 @@ main {
   border: 1px solid var(--ink);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 24px 56px rgba(32, 25, 20, 0.28);
 }
 
@@ -1351,21 +1391,23 @@ main {
 
 .quickview-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1rem, 3vw, 1.5rem);
   align-items: center;
 }
 
 .quickview-photo {
+  min-width: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
 }
 
 .quickview-body {
+  min-width: 0;
   display: grid;
-  gap: 0.9rem;
-  padding-inline-end: 0.5rem;
+  gap: clamp(0.55rem, 1.5vw, 0.9rem);
+  padding-inline-end: 0.25rem;
 }
 
 .quickview-tags {
@@ -1414,6 +1456,11 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+}
+
+.quickview-actions > .button {
+  flex: 1 1 180px;
+  min-height: 44px;
 }
 
 .quickview-guest {
@@ -2621,9 +2668,24 @@ form {
   .story-grid-band,
   .auth-page,
   .two-col-layout,
-  .admin-split,
+  .admin-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
   .quickview-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .quickview-photo .food-photo-frame.ratio-portrait {
+    aspect-ratio: 16 / 10;
+    max-height: min(38vh, 280px);
+  }
+
+  .quickview-body {
+    padding-inline-end: 0;
   }
 }
 
@@ -2706,6 +2768,35 @@ form {
     width: 60px;
     height: 60px;
   }
+
+  .qb-quickview-dialog {
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .quickview-panel {
+    max-height: calc(100dvh - 1rem);
+    padding: 0.85rem;
+  }
+
+  .quickview-close {
+    inset-block-start: 0.55rem;
+    inset-inline-end: 0.55rem;
+  }
+
+  .quickview-title {
+    padding-inline-end: 2.4rem;
+    font-size: clamp(1.45rem, 7vw, 1.85rem);
+    overflow-wrap: anywhere;
+  }
+
+  .quickview-actions {
+    align-items: stretch;
+  }
+
+  .quickview-actions > * {
+    flex: 1 1 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2720,8 +2811,8 @@ form {
   *,
   *::before,
   *::after {
-    transition-duration: 150ms !important;
-    transition-property: opacity, background-color, border-color, color !important;
+    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
