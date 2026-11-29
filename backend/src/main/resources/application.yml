@@ -1,0 +1,30 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: quickbite
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/quickbite}
+    username: ${SPRING_DATASOURCE_USERNAME:quickbite}
+    password: ${SPRING_DATASOURCE_PASSWORD:change-this-local-password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:7200}
+  payment:
+    provider-mode: ${PAYMENT_PROVIDER_MODE:mock}
+  restaurant:
+    name: ${RESTAURANT_NAME:QuickBite Kitchen}
+    contact: ${RESTAURANT_CONTACT:+91 98765 43210}
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:4200}

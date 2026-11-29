@@ -1,0 +1,5 @@
+package com.quickbite.order;
+
+public enum OrderStatus {
+    PENDING_PAYMENT, PLACED, CONFIRMED, PREPARING, READY_FOR_PICKUP, DISPATCHED, DELIVERED, CANCELLED
+}
