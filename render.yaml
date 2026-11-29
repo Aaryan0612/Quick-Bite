@@ -1,0 +1,88 @@
+services:
+  - type: web
+    name: quickbite-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/public/categories
+    autoDeployTrigger: commit
+    envVars:
+      - key: SERVER_PORT
+        value: "10000"
+      - key: DB_HOST
+        fromDatabase:
+          name: quickbite-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: quickbite-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: quickbite-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: quickbite-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: quickbite-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGIN
+        value: https://quickbite-frontend.onrender.com
+      - key: PAYMENT_PROVIDER_MODE
+        value: mock
+      - key: RESTAURANT_NAME
+        value: QuickBite Kitchen
+      - key: RESTAURANT_CONTACT
+        value: "+91 98765 43210"
+      - key: DEMO_ADMIN_NAME
+        value: QuickBite Admin
+      - key: DEMO_ADMIN_EMAIL
+        value: admin@example.test
+      - key: DEMO_ADMIN_PHONE
+        value: "9999999991"
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_PARTNER_NAME
+        value: Demo Delivery Partner
+      - key: DEMO_PARTNER_EMAIL
+        value: partner@example.test
+      - key: DEMO_PARTNER_PHONE
+        value: "9999999992"
+      - key: DEMO_PARTNER_PASSWORD
+        sync: false
+
+  - type: web
+    name: quickbite-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && node scripts/write-runtime-config.mjs && npm run build
+    staticPublishPath: dist/quickbite/browser
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: API_BASE_URL
+        fromService:
+          name: quickbite-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: quickbite-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    databaseName: quickbite
+    user: quickbite
+    ipAllowList: []

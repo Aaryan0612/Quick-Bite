@@ -4,7 +4,7 @@ spring:
   application:
     name: quickbite
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/quickbite}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:quickbite}}
     username: ${SPRING_DATASOURCE_USERNAME:quickbite}
     password: ${SPRING_DATASOURCE_PASSWORD:change-this-local-password}
   jpa:
